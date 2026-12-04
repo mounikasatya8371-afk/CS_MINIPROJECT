@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureVault | Cloud File Security</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN AND REGISTRATION -->
+    <div class="auth-section" id="authSection">
+        <div class="auth-card glass-card">
+            <div class="auth-logo">🔐</div>
+            <h2 id="authTitle">Welcome Back</h2>
+            <p>Access your personal secure cloud vault.</p>
+
+            <form id="authForm">
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" id="authSubmitBtn">
+                    Login
+                </button>
+            </form>
+
+            <button type="button" id="toggleAuthBtn">
+                Don't have an account? Register
+            </button>
+
+            <p id="authMessage"></p>
+        </div>
+    </div>
+
+
+    <!-- MAIN APPLICATION -->
+    <div class="container" id="appContainer" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar glass-card">
+
+            <div class="brand">
+                <div class="brand-icon">🔐</div>
+                <div>
+                    <h2>SecureVault</h2>
+                    <span>PRIVATE CLOUD STORAGE</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="active">
+                    <span>◈</span> Dashboard
+                </a>
+
+                <a href="#upload">
+                    <span>☁</span> Upload Files
+                </a>
+
+                <a href="#files">
+                    <span>▤</span> My Files
+                </a>
+            </nav>
+
+            <div class="sidebar-security">
+                <div class="security-icon">🛡️</div>
+                <h3>Your Files. Your Privacy.</h3>
+                <p>Files are encrypted in your browser before cloud storage.</p>
+                <span class="security-tag">AES-256 ENCRYPTION</span>
+            </div>
+
+            <div class="sidebar-bottom">
+                <span class="online-dot"></span>
+                <span>Security system active</span>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="topbar">
+                <div>
+                    <p class="topbar-label">SECURE STORAGE / OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                    <p class="topbar-description">
+                        Manage your files in a secure environment.
+                    </p>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="vault-status">
+                        <span class="online-dot"></span>
+                        Secure Vault
+                    </div>
+
+                    <button id="logoutBtn" class="logout-btn">
+                        ↗ Logout
+                    </button>
+                </div>
+            </header>
+
+
+            <!-- WELCOME BANNER -->
+            <section class="welcome glass-card">
+                <div class="welcome-content">
+                    <span class="welcome-label">WELCOME TO YOUR PRIVATE SPACE</span>
+
+                    <h2>Your Digital World,<br>
+                        <span>Protected & Encrypted.</span>
+                    </h2>
+
+                    <p>
+                        Keep your important files safe with client-side
+                        encryption and secure cloud storage.
+                    </p>
+
+                    <a href="#upload" class="welcome-btn">
+                        Upload a File <span>→</span>
+                    </a>
+                </div>
+
+                <div class="welcome-visual">
+                    <div class="glow-circle"></div>
+                    <div class="shield-visual">🛡️</div>
+                    <span class="floating-lock">🔒</span>
+                    <span class="floating-cloud">☁️</span>
+                </div>
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card glass-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">▤</div>
+                        <span class="stat-label">YOUR STORAGE</span>
+                    </div>
+
+                    <h2 id="totalFiles">0</h2>
+                    <p>Total Files</p>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">🔒</div>
+                        <span class="stat-label">PROTECTION</span>
+                    </div>
+
+                    <h2 id="encryptedFiles">0</h2>
+                    <p>Encrypted Files</p>
+                </div>
+
+                <div class="stat-card glass-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">☁</div>
+                        <span class="stat-label">CLOUD SERVICE</span>
+                    </div>
+
+                    <h2 class="status-text">Connected</h2>
+                    <p>Storage Status</p>
+                </div>
+
+            </section>
+
+
+            <!-- UPLOAD SECTION -->
+            <section class="upload-section" id="upload">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">SECURE FILE TRANSFER</span>
+                        <p>Encrypt your files before storing them in the cloud.</p>
+                    </div>
+
+                    <div class="section-icon">☁️</div>
+                </div>
+
+                <div class="upload-box glass-card">
+
+                    <div class="upload-cloud">☁️</div>
+
+                    <h3>Choose a file to secure</h3>
+
+                    <p>
+                        Select a file from your device to begin
+                        the encryption process.
+                    </p>
+
+                    <input type="file" id="fileInput">
+
+                    <p id="fileName" class="selected-file">
+                        No file selected
+                    </p>
+
+                    <button id="uploadBtn" class="upload-btn">
+                        🔒 Encrypt & Upload
+                    </button>
+
+                    <div class="upload-note">
+                        <span>🛡️</span>
+                        Your file is encrypted locally before cloud upload.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MY FILES -->
+            <section class="files-section" id="files">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">YOUR PRIVATE STORAGE</span>
+                        <h2>My Files</h2>
+                        <p>View and securely manage your uploaded files.</p>
+                    </div>
+
+                    <div class="files-count">
+                        <span class="online-dot"></span>
+                        Encrypted Storage
+                    </div>
+                </div>
+
+                <div class="table-container glass-card">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>FILE NAME</th>
+                                <th>FILE SIZE</th>
+                                <th>SECURITY STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="fileList">
+                            <tr>
+                                <td colspan="4">No files uploaded yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                <p>🔐 SecureVault | Zero-Knowledge Cloud File Vault</p>
+                <span>Cyber Security Mini Project · 2026</span>
+            </footer>
+
+        </main>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
